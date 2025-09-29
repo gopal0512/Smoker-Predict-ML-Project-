@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smoker Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(120deg, #FFDEE9, #B5FFFC);
+            color: #333;
+            text-align: center;
+            padding: 30px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #FF6B6B;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: left;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        button {
+            background: #FF6B6B;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff3b3b;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #fff;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            animation: popup 0.3s ease-in-out;
+        }
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: #FF6B6B;
+        }
+        .close-btn {
+            background: #FF6B6B;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .close-btn:hover {
+            background: #ff3b3b;
+        }
+        @keyframes popup {
+            from {transform: scale(0.7);}
+            to {transform: scale(1);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚬 Smoker Predictor</h1>
+        <p>Enter your details to predict if someone is a smoker or not</p>
+
+        <form id="predictForm" action="/predict" method="post">
+            <label>Age:</label>
+            <input type="number" name="age" min="18" max="100" required>
+
+            <label>Sex:</label>
+            <select name="sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <label>BMI:</label>
+            <input type="number" name="bmi" step="0.1" required>
+
+            <label>Children:</label>
+            <input type="number" name="children" min="0" max="10" required>
+
+            <label>Region:</label>
+            <select name="region">
+                <option value="southeast">Southeast</option>
+                <option value="southwest">Southwest</option>
+                <option value="northeast">Northeast</option>
+                <option value="northwest">Northwest</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2>Prediction Result</h2>
+            <p id="predictionText"></p>
+            <button class="close-btn" id="closeBtn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            var prediction = "{{ prediction_text|safe }}";
+            if (prediction) {
+                document.getElementById("predictionText").innerText = prediction;
+                document.getElementById("resultModal").style.display = "flex";
+            }
+
+            document.getElementById("closeBtn").addEventListener("click", function() {
+                document.getElementById("resultModal").style.display = "none";
+                document.getElementById("predictForm").reset();
+            });
+        }
+    </script>
+</body>
+</html>
